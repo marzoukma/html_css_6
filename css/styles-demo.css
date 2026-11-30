@@ -513,127 +513,63 @@ deepskyblue;
   font-size: 16px;
   display: inline-block;
 }
-/* Desktop Layout */
-@media (min-width: 992px) {
 
-    #header-grid {
-        grid-template-columns: 1fr 2fr auto;
-        align-items: center;
-    }
-
-    #header-logo {
-        padding: 20px;
-    }
-
-    #shortcut-links {
-        padding: 0;
-    }
-
-    #mobile-nav {
-        display: none;
-    }
-
-    #contact-mobile-nav {
-        background: none;
-    }
-
-    #main-menu,
-    #main-menu.is-closed {
-        display: block;
-        grid-column: 1 / -1;
-    }
-
-    #main-menu ul {
-        display: flex;
-        justify-content: center;
-    }
-
-    #main-menu li {
-        border-bottom: none;
-    }
-
-    #jumbotron {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-    }
-
-    #jumbotron-image {
-        height: auto;
-    }
-
-    #jumbotron-text {
-        padding: 60px;
-    }
-
-    #about-cards {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 30px;
-    }
-
-    #about-us {
-        padding: 40px;
-    }
-
-    .parallax-bg {
-        height: 100%;
-    }
-
-    .parallax-text {
-        width: 50%;
-        margin-top: 0;
-    }
-
-    #footer-contact {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-    }
+/* Week 9 Lab - Sticky Header */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--color-white);
 }
 
-/* Light Mode */
-@media (prefers-color-scheme: light) {
-
-    header {
-        background-color: white;
-    }
-
-    #main-menu {
-        background-color: white;
-    }
-
-    #main-menu li a {
-        color: var(--color-text);
-    }
-
-    #main-menu li.active a {
-        color: var(--color-brand);
-    }
+/* Week 9 Lab - Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 120px;
 }
 
-/* Dark Mode */
-@media (prefers-color-scheme: dark) {
+/* Week 9 Lab - Skip to Main Content */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 15px;
+    z-index: 2000;
+    padding: 12px 20px;
+    background-color: var(--color-brand);
+    color: var(--color-white);
+    text-decoration: none;
+    font-weight: bold;
+}
 
-    header {
-        background-color: #222;
-    }
+.skip-link:focus {
+    position: fixed;
+    top: 10px;
+}
 
-    #shortcut-links a {
-        color: white;
-    }
+/* Week 9 Lab - Back to Top Button */
+.back-to-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    padding: 14px 20px;
+    background-color: var(--color-brand);
+    color: var(--color-white);
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 6px;
+    box-shadow: 0 3px 8px rgb(0 0 0 / 20%);
+}
 
-    #main-menu {
-        background-color: #333;
-    }
+.back-to-top:hover,
+.back-to-top:focus {
+    background-color: var(--color-accent);
+    color: var(--color-text);
+}
 
-    #main-menu li a {
-        color: white;
-    }
-
-    #main-menu li.active a {
-        color: var(--color-accent);
-    }
-
-    #header-logo img {
-        filter: brightness(0) invert(1);
+/* Accessibility - Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
     }
 }
