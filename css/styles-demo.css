@@ -573,3 +573,127 @@ html {
         scroll-behavior: auto;
     }
 }
+/* Desktop Layout */
+@media (min-width: 992px) {
+
+    #header-grid {
+        grid-template-columns: 1fr 2fr auto;
+        align-items: center;
+    }
+
+    #header-logo {
+        padding: 20px;
+    }
+
+    #shortcut-links {
+        padding: 0;
+    }
+
+    #mobile-nav {
+        display: none;
+    }
+
+    #contact-mobile-nav {
+        background: none;
+    }
+
+    #main-menu,
+    #main-menu.is-closed {
+        display: block;
+        grid-column: 1 / -1;
+    }
+
+    #main-menu ul {
+        display: flex;
+        justify-content: center;
+    }
+
+    #main-menu li {
+        border-bottom: none;
+    }
+
+    #jumbotron {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    #jumbotron-image {
+        height: auto;
+    }
+
+    #jumbotron-text {
+        padding: 60px;
+    }
+
+    #about-cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+    }
+
+    #about-us {
+        padding: 40px;
+    }
+
+    .parallax-bg {
+        height: 100%;
+    }
+
+    .parallax-text {
+        width: 50%;
+        margin-top: 0;
+    }
+
+    #footer-contact {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Light Mode */
+@media (prefers-color-scheme: light) {
+
+    header {
+        background-color: white;
+    }
+
+    #main-menu {
+        background-color: white;
+    }
+
+    #main-menu li a {
+        color: var(--color-text);
+    }
+
+    #main-menu li.active a {
+        color: var(--color-brand);
+    }
+}
+
+/* Dark Mode */
+@media (prefers-color-scheme: dark) {
+
+    header {
+        background-color: #222;
+    }
+
+    #shortcut-links a {
+        color: white;
+    }
+
+    #main-menu {
+        background-color: #333;
+    }
+
+    #main-menu li a {
+        color: white;
+    }
+
+    #main-menu li.active a {
+        color: var(--color-accent);
+    }
+
+    #header-logo img {
+        filter: brightness(0) invert(1);
+    }
+}
